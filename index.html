@@ -1,224 +1,271 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projeto Grimório</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #09090d;
-      color: #eee;
-      font-family: Arial, sans-serif;
-    }
-    header {
-      padding: 22px 7%;
-      background: #111116;
-      border-bottom: 1px solid #5b171e;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    header h1 { color: #d83242; margin: 0; }
-    nav { display: flex; gap: 18px; flex-wrap: wrap; }
-    button {
-      background: #a51f2d;
-      color: white;
-      border: 0;
-      padding: 11px 16px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    button:hover { background: #d83242; }
-    nav button { background: transparent; border: 1px solid #492027; }
-    main { padding: 35px 7%; }
-    .hero { margin-bottom: 35px; }
-    .hero h2 { font-size: 34px; margin-bottom: 8px; }
-    .muted { color: #999; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: #15151c;
-      border: 1px solid #292932;
-      border-radius: 10px;
-      padding: 22px;
-    }
-    .card h3 { color: #e34a58; margin-top: 0; }
-    .section { display: none; }
-    .section.active { display: block; }
-    input, textarea {
-      width: 100%;
-      background: #0d0d12;
-      color: white;
-      border: 1px solid #393943;
-      border-radius: 6px;
-      padding: 12px;
-      margin: 7px 0 14px;
-    }
-    .agent { margin-top: 20px; }
-    footer {
-      padding: 25px 7%;
-      color: #777;
-      border-top: 1px solid #292932;
-      margin-top: 50px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projeto Grimório</title>
+<style>
+:root {
+  --bg:#09090d; --panel:#15151d; --panel2:#1d1d27;
+  --red:#bd293b; --red2:#e04455; --text:#eeeef2; --muted:#9999a8;
+  --border:#30303b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:#111117;border-bottom:1px solid #54202a;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header h1{color:var(--red2);margin:0;letter-spacing:3px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{background:var(--red);color:white;border:0;border-radius:6px;padding:10px 14px;cursor:pointer}
+button:hover{background:var(--red2)}
+nav button{background:transparent;border:1px solid var(--border)}
+nav button:hover,.active-nav{background:var(--red);border-color:var(--red)}
+main{max-width:1200px;margin:auto;padding:30px 5%}
+section{display:none}
+section.active{display:block}
+h2{margin-top:0}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:18px;margin:10px 0}
+.card h3{color:var(--red2);margin-top:0}
+input,select,textarea{width:100%;background:#0d0d13;color:white;border:1px solid var(--border);border-radius:6px;padding:12px;margin:7px 0 14px}
+label{display:block;color:#c9c9d2;font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1;min-width:180px}
+.tag{display:inline-block;background:#382027;color:#ff9aa5;border-radius:20px;padding:4px 9px;font-size:12px;margin:3px}
+.entry{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.entry p{color:var(--muted);line-height:1.5}
+.small{font-size:13px;color:var(--muted)}
+.danger{background:#55202a}
+footer{padding:25px 5%;border-top:1px solid var(--border);color:var(--muted);text-align:center}
+</style>
 </head>
 <body>
 <header>
   <h1>✦ GRIMÓRIO</h1>
   <nav>
-    <button onclick="show('inicio')">Início</button>
-    <button onclick="show('fichas')">Agentes</button>
-    <button onclick="show('campanhas')">Campanhas</button>
-    <button onclick="show('mestre')">Mestre</button>
-    <button onclick="show('compendio')">Compêndio</button>
+    <button onclick="showPage('inicio',this)" class="active-nav">Início</button>
+    <button onclick="showPage('agentes',this)">Agentes</button>
+    <button onclick="showPage('campanhas',this)">Campanhas</button>
+    <button onclick="showPage('mestre',this)">Mestre</button>
+    <button onclick="showPage('compendio',this)">Compêndio</button>
   </nav>
 </header>
 
 <main>
-  <section id="inicio" class="section active">
-    <div class="hero">
-      <p class="muted">SISTEMA DE GERENCIAMENTO DE RPG</p>
-      <h2>O paranormal está à sua espera.</h2>
-      <p class="muted">Organize seus agentes, campanhas e investigações em um só lugar.</p>
-    </div>
-    <div class="grid">
-      <div class="card"><h3>Agentes</h3><p>Crie e gerencie suas fichas.</p><button onclick="show('fichas')">Abrir fichas</button></div>
-      <div class="card"><h3>Campanhas</h3><p>Organize suas histórias e sessões.</p><button onclick="show('campanhas')">Abrir campanhas</button></div>
-      <div class="card"><h3>Mestre</h3><p>Acesse ferramentas para suas mesas.</p><button onclick="show('mestre')">Abrir ferramentas</button></div>
-      <div class="card"><h3>Compêndio</h3><p>Consulte conteúdos e anotações.</p><button onclick="show('compendio')">Abrir compêndio</button></div>
-    </div>
-  </section>
+<section id="inicio" class="active">
+  <p class="muted">SISTEMA DE GERENCIAMENTO DE RPG</p>
+  <h2>O paranormal está à sua espera.</h2>
+  <p class="muted">Seu espaço para criar agentes, organizar campanhas e explorar o Outro Lado.</p>
+  <div class="grid">
+    <div class="card"><h3>Agentes</h3><p>Crie e gerencie personagens.</p><button onclick="showPage('agentes')">Acessar</button></div>
+    <div class="card"><h3>Campanhas</h3><p>Organize suas histórias.</p><button onclick="showPage('campanhas')">Acessar</button></div>
+    <div class="card"><h3>Ferramentas do Mestre</h3><p>Dados e anotações.</p><button onclick="showPage('mestre')">Acessar</button></div>
+    <div class="card"><h3>Compêndio</h3><p>Consulte e organize opções.</p><button onclick="showPage('compendio')">Acessar</button></div>
+  </div>
+</section>
 
-  <section id="fichas" class="section">
-    <h2>Agentes</h2>
-    <p class="muted">Crie e salve seus personagens neste navegador.</p>
-    <input id="nome" placeholder="Nome do agente">
-    <input id="classe" placeholder="Classe">
-    <input id="origem" placeholder="Origem">
+<section id="agentes">
+  <h2>Agentes</h2>
+  <p class="muted">Crie seus agentes e associe opções do Compêndio.</p>
+  <div class="card">
+    <h3>Novo agente</h3>
+    <label>Nome</label><input id="agentName" placeholder="Nome do personagem">
+    <div class="row">
+      <div><label>Classe</label><input id="agentClass" placeholder="Classe"></div>
+      <div><label>Origem</label><input id="agentOrigin" placeholder="Origem"></div>
+    </div>
     <button onclick="addAgent()">Criar agente</button>
-    <div id="agents"></div>
-  </section>
+  </div>
+  <div id="agentList"></div>
+</section>
 
-  <section id="campanhas" class="section">
-    <h2>Campanhas</h2>
-    <p>Área reservada para organizar campanhas e sessões.</p>
-    <input id="campanha" placeholder="Nome da campanha">
-    <textarea id="descricao" placeholder="Descrição da campanha"></textarea>
+<section id="campanhas">
+  <h2>Campanhas</h2>
+  <div class="card">
+    <label>Nome da campanha</label><input id="campaignName" placeholder="Nome">
+    <label>Descrição</label><textarea id="campaignDesc" placeholder="História, cenário e informações..."></textarea>
     <button onclick="addCampaign()">Criar campanha</button>
-    <div id="campaigns"></div>
-  </section>
+  </div>
+  <div id="campaignList"></div>
+</section>
 
-  <section id="mestre" class="section">
-    <h2>Ferramentas do Mestre</h2>
+<section id="mestre">
+  <h2>Ferramentas do Mestre</h2>
+  <div class="grid">
     <div class="card">
       <h3>Rolagem de dados</h3>
-      <input id="dice" type="number" min="1" max="100" value="1" placeholder="Quantidade de dados">
-      <button onclick="rollDice()">Rolar d20</button>
-      <h2 id="result">Resultado: —</h2>
+      <label>Quantidade de dados</label><input id="diceAmount" type="number" min="1" max="100" value="1">
+      <label>Faces do dado</label><input id="diceFaces" type="number" min="2" max="1000" value="20">
+      <button onclick="rollDice()">Rolar</button>
+      <h3 id="diceResult">Resultado: —</h3>
     </div>
     <div class="card">
       <h3>Anotações</h3>
-      <textarea id="notes" placeholder="Anotações da sessão..."></textarea>
-      <button onclick="saveNotes()">Salvar anotações</button>
+      <textarea id="notes" rows="7" placeholder="Anotações da sessão..."></textarea>
+      <button onclick="saveNotes()">Salvar</button>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="compendio" class="section">
-    <h2>Compêndio</h2>
-    <p>Espaço para poderes, rituais, itens, ameaças e conteúdos personalizados.</p>
-  </section>
+<section id="compendio">
+  <h2>Compêndio</h2>
+  <p class="muted">Biblioteca de opções para seus agentes e campanhas.</p>
+  <div class="card">
+    <label>Pesquisar conteúdo</label>
+    <input id="search" placeholder="Pesquisar por nome ou descrição..." oninput="renderCompendium()">
+    <label>Categoria</label>
+    <select id="categoryFilter" onchange="renderCompendium()">
+      <option value="Todas">Todas as categorias</option>
+      <option>Origens</option><option>Classes</option><option>Trilhas</option>
+      <option>Habilidades</option><option>Poderes</option><option>Rituais</option>
+      <option>Equipamentos</option><option>Armas</option><option>Proteções</option>
+      <option>Itens</option><option>Sobrevivência</option><option>Homebrew</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h3>Cadastrar opção</h3>
+    <p class="small">Adicione conteúdos próprios ou informações que você tenha direito de utilizar.</p>
+    <label>Nome</label><input id="entryName" placeholder="Nome da opção">
+    <label>Categoria</label>
+    <select id="entryCategory">
+      <option>Origens</option><option>Classes</option><option>Trilhas</option>
+      <option>Habilidades</option><option>Poderes</option><option>Rituais</option>
+      <option>Equipamentos</option><option>Armas</option><option>Proteções</option>
+      <option>Itens</option><option>Sobrevivência</option><option>Homebrew</option>
+    </select>
+    <label>Requisitos</label><input id="entryRequirements" placeholder="Ex.: NEX, atributo ou pré-requisito">
+    <label>Descrição</label><textarea id="entryDescription" rows="4" placeholder="Descreva o funcionamento da opção..."></textarea>
+    <button onclick="addEntry()">Adicionar ao Compêndio</button>
+  </div>
+  <div id="compendiumList" class="grid"></div>
+</section>
 </main>
-
-<footer>PROJETO GRIMÓRIO · Uma ferramenta independente para suas mesas de RPG.</footer>
+<footer>PROJETO GRIMÓRIO · Plataforma independente para RPG</footer>
 
 <script>
-  function show(id) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-  }
+const read = key => {
+  try { return JSON.parse(localStorage.getItem(key) || '[]'); }
+  catch { return []; }
+};
+const write = (key,value) => localStorage.setItem(key,JSON.stringify(value));
 
-  function getData(key) {
-    return JSON.parse(localStorage.getItem(key) || '[]');
-  }
+function showPage(id,button){
+  document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active-nav'));
+  if(button) button.classList.add('active-nav');
+}
 
-  function addAgent() {
-    const name = document.getElementById('nome').value.trim();
-    if (!name) return alert('Digite o nome do agente.');
-    const agents = getData('grimorio_agents');
-    agents.push({
-      name,
-      classe: document.getElementById('classe').value,
-      origem: document.getElementById('origem').value
-    });
-    localStorage.setItem('grimorio_agents', JSON.stringify(agents));
-    renderAgents();
-    document.getElementById('nome').value = '';
-    document.getElementById('classe').value = '';
-    document.getElementById('origem').value = '';
-  }
-
-  function renderAgents() {
-    document.getElementById('agents').innerHTML = '';
-    getData('grimorio_agents').forEach(a => {
-      const card = document.createElement('div');
-      card.className = 'card agent';
-      const title = document.createElement('h3');
-      title.textContent = a.name;
-      const info = document.createElement('p');
-      info.textContent = `${a.classe || 'Sem classe'} · ${a.origem || 'Sem origem'}`;
-      card.append(title, info);
-      document.getElementById('agents').append(card);
-    });
-  }
-
-  function addCampaign() {
-    const name = document.getElementById('campanha').value.trim();
-    if (!name) return alert('Digite o nome da campanha.');
-    const campaigns = getData('grimorio_campaigns');
-    campaigns.push({
-      name,
-      description: document.getElementById('descricao').value
-    });
-    localStorage.setItem('grimorio_campaigns', JSON.stringify(campaigns));
-    renderCampaigns();
-    document.getElementById('campanha').value = '';
-    document.getElementById('descricao').value = '';
-  }
-
-  function renderCampaigns() {
-    document.getElementById('campaigns').innerHTML = '';
-    getData('grimorio_campaigns').forEach(c => {
-      const card = document.createElement('div');
-      card.className = 'card agent';
-      const title = document.createElement('h3');
-      title.textContent = c.name;
-      const desc = document.createElement('p');
-      desc.textContent = c.description;
-      card.append(title, desc);
-      document.getElementById('campaigns').append(card);
-    });
-  }
-
-  function rollDice() {
-    const amount = Math.max(1, Math.min(100, Number(document.getElementById('dice').value) || 1));
-    const results = Array.from({length: amount}, () => Math.floor(Math.random() * 20) + 1);
-    document.getElementById('result').textContent = 'Resultado: ' + results.join(', ');
-  }
-
-  function saveNotes() {
-    localStorage.setItem('grimorio_notes', document.getElementById('notes').value);
-    alert('Anotações salvas neste navegador.');
-  }
-
-  document.getElementById('notes').value = localStorage.getItem('grimorio_notes') || '';
+function addAgent(){
+  const name=document.getElementById('agentName').value.trim();
+  if(!name)return alert('Informe o nome do agente.');
+  const list=read('grimorio_agents');
+  list.push({id:Date.now(),name,classe:agentClass.value,origem:agentOrigin.value,options:[]});
+  write('grimorio_agents',list);
+  agentName.value='';agentClass.value='';agentOrigin.value='';
   renderAgents();
-  renderCampaigns();
+}
+function renderAgents(){
+  agentList.innerHTML='';
+  read('grimorio_agents').forEach(a=>{
+    const div=document.createElement('div');div.className='card';
+    const h=document.createElement('h3');h.textContent=a.name;
+    const p=document.createElement('p');p.textContent=(a.classe||'Sem classe')+' · '+(a.origem||'Sem origem');
+    const options=document.createElement('p');options.textContent='Opções selecionadas: '+(a.options||[]).length;
+    const btn=document.createElement('button');btn.textContent='Ver opções';btn.onclick=()=>showAgentOptions(a.id);
+    div.append(h,p,options,btn);agentList.append(div);
+  });
+}
+function showAgentOptions(id){
+  const a=read('grimorio_agents').find(x=>x.id===id);
+  if(!a)return;
+  const names=(a.options||[]).map(x=>x.name).join(', ')||'Nenhuma opção selecionada';
+  alert('Opções de '+a.name+': '+names);
+}
+function addCampaign(){
+  const name=campaignName.value.trim();
+  if(!name)return alert('Informe o nome da campanha.');
+  const list=read('grimorio_campaigns');
+  list.push({name,description:campaignDesc.value});
+  write('grimorio_campaigns',list);
+  campaignName.value='';campaignDesc.value='';renderCampaigns();
+}
+function renderCampaigns(){
+  campaignList.innerHTML='';
+  read('grimorio_campaigns').forEach(c=>{
+    const div=document.createElement('div');div.className='card';
+    const h=document.createElement('h3');h.textContent=c.name;
+    const p=document.createElement('p');p.textContent=c.description;
+    div.append(h,p);campaignList.append(div);
+  });
+}
+function addEntry(){
+  const name=entryName.value.trim();
+  if(!name)return alert('Informe o nome da opção.');
+  const list=read('grimorio_compendium');
+  list.push({id:Date.now(),name,category:entryCategory.value,requirements:entryRequirements.value,description:entryDescription.value});
+  write('grimorio_compendium',list);
+  entryName.value='';entryRequirements.value='';entryDescription.value='';
+  renderCompendium();
+}
+function renderCompendium(){
+  const query=document.getElementById('search').value.toLowerCase();
+  const category=document.getElementById('categoryFilter').value;
+  compendiumList.innerHTML='';
+  const entries=read('grimorio_compendium').filter(e=>
+    (category==='Todas'||e.category===category) &&
+    (e.name.toLowerCase().includes(query)||e.description.toLowerCase().includes(query))
+  );
+  if(!entries.length){
+    compendiumList.textContent='Nenhuma opção cadastrada nesta categoria. Você pode adicionar opções no formulário acima.';
+    return;
+  }
+  entries.forEach(e=>{
+    const card=document.createElement('div');card.className='card';
+    const h=document.createElement('h3');h.textContent=e.name;
+    const tag=document.createElement('span');tag.className='tag';tag.textContent=e.category;
+    const req=document.createElement('p');req.className='small';req.textContent='Requisitos: '+(e.requirements||'Não informado');
+    const desc=document.createElement('p');desc.textContent=e.description||'Sem descrição.';
+    const select=document.createElement('select');
+    select.innerHTML='<option value="">Adicionar a um agente...</option>';
+    read('grimorio_agents').forEach(a=>{
+      const op=document.createElement('option');op.value=a.id;op.textContent=a.name;select.append(op);
+    });
+    const btn=document.createElement('button');btn.textContent='Adicionar à ficha';
+    btn.onclick=()=>{
+      if(!select.value)return alert('Crie um agente primeiro.');
+      const agents=read('grimorio_agents');
+      const agent=agents.find(a=>a.id===Number(select.value));
+      if(!agent.options)agent.options=[];
+      if(agent.options.some(x=>x.id===e.id))return alert('Essa opção já está na ficha.');
+      agent.options.push({id:e.id,name:e.name,category:e.category});
+      write('grimorio_agents',agents);renderAgents();
+      alert('Opção adicionada à ficha de '+agent.name+'.');
+    };
+    const del=document.createElement('button');del.className='danger';del.textContent='Excluir';
+    del.onclick=()=>{
+      if(confirm('Excluir esta opção do Compêndio?')){
+        write('grimorio_compendium',read('grimorio_compendium').filter(x=>x.id!==e.id));
+        renderCompendium();
+      }
+    };
+    card.append(h,tag,req,desc,select,btn,del);compendiumList.append(card);
+  });
+}
+function rollDice(){
+  const amount=Math.max(1,Math.min(100,Number(diceAmount.value)||1));
+  const faces=Math.max(2,Math.min(1000,Number(diceFaces.value)||20));
+  const results=Array.from({length:amount},()=>Math.floor(Math.random()*faces)+1);
+  diceResult.textContent='Resultados: '+results.join(', ')+' | Total: '+results.reduce((a,b)=>a+b,0);
+}
+function saveNotes(){
+  localStorage.setItem('grimorio_notes',notes.value);
+  alert('Anotações salvas neste navegador.');
+}
+notes.value=localStorage.getItem('grimorio_notes')||'';
+renderAgents();renderCampaigns();renderCompendium();
 </script>
 </body>
 </html>
